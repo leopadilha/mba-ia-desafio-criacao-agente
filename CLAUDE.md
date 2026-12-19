@@ -16,7 +16,8 @@ Implementar uma API Python com Google ADK para assistência residencial, seguind
 - Reservas devem ser criadas de forma atomicamente exclusiva por área e data.
 - Sessões e dados devem sobreviver ao reinício da API.
 - O regulamento deve ser consultado por tool/recuperação e trechos não relacionados não podem entrar nos eventos da sessão.
-- Validar o código com testes/simulações dos fluxos antes de declarar uma spec concluída.
+- Validar o código com testes/simulações dos fluxos antes de declarar uma spec concluída. Usar a skill `validar-garantias`.
+- Fazer um commit pequeno ao concluir cada spec, em branch separada da `main`.
 
 ## Organização sugerida
 
