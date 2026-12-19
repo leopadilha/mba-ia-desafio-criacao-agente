@@ -1,3 +1,46 @@
+# Residencial Aurora — Assistente Virtual
+
+Este projeto implementa uma API em Python para um condomínio permitir que moradores:
+
+- reservem áreas comuns;
+- cancelem reservas próprias;
+- autorizem visitantes; e
+- tirem dúvidas sobre o regulamento.
+
+O assistente usa Google ADK com um agente principal e especialistas. O modelo conversa e escolhe ferramentas, mas regras críticas são validadas pelo código.
+
+## O que precisa ser entregue
+
+- API em `http://localhost:8000`;
+- Python gerenciado por `uv`, Python 3.12+ e Google ADK 2.x com versão exata fixada;
+- armazenamento persistente para sessões, reservas, visitantes e confirmações;
+- um agente principal e pelo menos dois especialistas;
+- ferramentas para ler e alterar reservas e visitantes;
+- comandos para subir a API e restaurar os dados;
+- documentação da arquitetura, das garantias e da execução.
+
+## Garantias principais
+
+1. **Confirmação obrigatória:** reservas com taxa e autorizações de visitantes ficam pendentes até aprovação pela API.
+2. **Apartamento da sessão:** as ferramentas usam o apartamento definido na criação da sessão, não um apartamento informado pelo modelo.
+3. **Persistência:** reiniciar a API não perde sessões, eventos, reservas ou visitantes.
+4. **Regulamento sob demanda:** o agente consulta somente capítulos pertinentes, sem carregar o regulamento inteiro no contexto.
+5. **Exclusividade:** área e data são reservadas atomicamente, impedindo duas reservas simultâneas para o mesmo uso.
+
+## API esperada
+
+- `POST /sessoes`
+- `POST /sessoes/{session_id}/mensagens`
+- `POST /sessoes/{session_id}/confirmacoes`
+- `GET /sessoes/{session_id}/eventos`
+- `GET /apartamentos/{apartamento}/reservas`
+- `GET /apartamentos/{apartamento}/visitantes`
+
+## Implementação planejada
+
+As entregas estão separadas em `specs/01-fundacao.md` até `specs/08-api-restauracao-docs.md`. As regras detalhadas ficam em `CLAUDE.md` e no índice `specs/README.md`.
+
+<!-- O texto completo anterior foi preservado abaixo como referência histórica.
 # Regra é regra: o assistente virtual do Residencial Aurora
 
 O Residencial Aurora vai ganhar um assistente no aplicativo dos moradores. Pelo chat, cada morador reserva o salão de festas, a churrasqueira e a quadra, cancela as próprias reservas, autoriza a entrada de visitantes e tira dúvidas sobre o regulamento interno.
@@ -282,3 +325,4 @@ O README tem três seções. Arquitetura descreve cada agente, sua responsabilid
 A armadilha mais cara deste desafio é silenciosa: a rota de confirmações aceita a resposta, nenhum erro aparece e a ação não executa. A retomada só funciona quando a resposta chega ao agente que pediu a confirmação, e quem escolhe esse agente é o Runner. Nos nossos testes, nas versões 2.2.0 e 2.9.1, essa escolha mudou conforme a topologia dos agentes, os bloqueios de transferência, a configuração de retomada do App e o serviço de sessão, e uma combinação que funcionava em memória falhou com a sessão persistida. A página de confirmação de ações da documentação oficial diz que alguns serviços de sessão não são suportados, mas, nesses mesmos testes, a confirmação funcionou com sessão persistida em SQLite quando a resposta chegou ao agente certo. Por isso, teste a aprovação com a sessão persistida e depois de reiniciar a API, não só no adk web.
 
 Enquanto desenvolve, o adk web continua sendo o melhor lugar para ver transferências, chamadas de tool e pedidos de confirmação acontecendo. E a filosofia do desafio cabe numa frase: o modelo decide o caminho, o código decide o que é permitido.
+-->
