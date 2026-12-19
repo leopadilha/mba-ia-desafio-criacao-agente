@@ -9,17 +9,6 @@ from app import config, dados_iniciais
 from app.main import app
 
 
-@pytest.fixture(autouse=True)
-def config_isolada(monkeypatch):
-    """Ignora o .env de quem roda os testes e o cache entre eles."""
-    monkeypatch.setattr(config, "load_dotenv", lambda *_: False)
-    monkeypatch.delenv("AURORA_MODELO", raising=False)
-    monkeypatch.delenv("AURORA_PASTA_BANCO", raising=False)
-    config.obter_config.cache_clear()
-    yield
-    config.obter_config.cache_clear()
-
-
 def test_aplicacao_inicia():
     with TestClient(app) as cliente:
         assert cliente.get("/openapi.json").status_code == 200
